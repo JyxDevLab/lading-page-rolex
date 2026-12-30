@@ -1,0 +1,730 @@
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8f7f2;
+    color: #202820;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   HEADER / HERO
+============================== */
+
+header {
+    width: 100%;
+}
+
+.apt {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(
+        135deg,
+        #062d23,
+        #0b4938,
+        #123d30
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito decorativo */
+
+.apt::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(212, 183, 120, 0.2);
+    border-radius: 50%;
+    top: -200px;
+    right: -150px;
+}
+
+.apt h4 {
+    color: #d4b778;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: aparecer 1s ease;
+}
+
+.rolex {
+    max-width: 650px;
+    width: 90%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.6s ease, filter 0.6s ease;
+    animation: subir 1.2s ease;
+}
+
+.apt .rolex {
+    filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.35));
+}
+
+.apt .rolex:hover {
+    transform: scale(1.05);
+}
+
+/* ==============================
+   SOBRE A ROLEX
+============================== */
+
+.sobre {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 30px;
+    gap: 30px;
+}
+
+.sobre h1,
+.colecao h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 500;
+    color: #123d30;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.sobre h1::after,
+.colecao h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background-color: #c5a76b;
+    margin: 15px auto 0;
+}
+
+.sobre .rolex {
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.sobre .rolex:hover,
+.colecao .rolex:hover {
+    transform: scale(1.03);
+}
+
+.sobre p,
+.colecao p {
+    max-width: 850px;
+    color: #656b65;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 400;
+}
+
+span {
+    color: #a8894d;
+    font-weight: 700;
+}
+
+/* ==============================
+   COLEÇÃO
+============================== */
+
+.colecao {
+    min-height: 100vh;
+    background-color: #eeeee7;
+    padding: 100px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.colecao > .rolex {
+    max-width: 550px;
+    border-radius: 8px;
+}
+
+.colecao h2 {
+    font-family: 'Playfair Display', serif;
+    color: #123d30;
+    font-size: 32px;
+    font-weight: 500;
+    margin-top: 30px;
+}
+
+.colecao h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #c5a76b;
+    margin: 12px auto 0;
+}
+
+/* ==============================
+   ANIMAÇÕES
+============================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 768px) {
+
+    .apt {
+        min-height: 85vh;
+        padding: 60px 20px;
+    }
+
+    .apt h4 {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .apt h1 {
+        font-size: 43px;
+    }
+
+    .sobre,
+    .colecao {
+        padding: 70px 20px;
+    }
+
+    .sobre p,
+    .colecao p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .colecao h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+
+/* ==============================
+   DIFERENCIAIS
+============================== */
+
+.diferenciais {
+    min-height: 80vh;
+    padding: 110px 7%;
+    background: linear-gradient(
+        135deg,
+        #082e24,
+        #104536,
+        #082e24
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Detalhe decorativo */
+
+.diferenciais::before {
+    content: "";
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid rgba(212, 183, 120, 0.15);
+    border-radius: 50%;
+
+    top: -250px;
+    left: -150px;
+
+    pointer-events: none;
+}
+
+.diferenciais h4 {
+    color: #d4b778;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.diferenciais h1 {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.diferenciais h1::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 2px;
+
+    background-color: #c5a76b;
+    margin: 18px auto 0;
+}
+
+.descricao-diferenciais {
+    color: #c6d0c9;
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 65px;
+}
+
+/* ==============================
+   CONTAINER DOS CARDS
+============================== */
+
+.container-diferenciais {
+    width: 100%;
+    max-width: 1200px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 22px;
+}
+
+/* ==============================
+   CARDS
+============================== */
+
+.card-diferencial {
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(212, 183, 120, 0.2);
+    border-radius: 12px;
+
+    padding: 40px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: all 0.4s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Linha dourada no topo */
+
+.card-diferencial::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 3px;
+
+    background: #d4b778;
+
+    transition: width 0.4s ease;
+}
+
+/* Efeito ao passar o mouse */
+
+.card-diferencial:hover {
+    transform: translateY(-12px);
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border-color: #c5a76b;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.card-diferencial:hover::before {
+    width: 100%;
+}
+
+/* ==============================
+   ÍCONES
+============================== */
+
+.icone {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(212, 183, 120, 0.5);
+    border-radius: 50%;
+
+    color: #d4b778;
+    font-size: 35px;
+
+    margin-bottom: 25px;
+
+    transition: all 0.4s ease;
+}
+
+.card-diferencial:hover .icone {
+    background: #c5a76b;
+    color: #082e24;
+
+    transform: rotate(10deg) scale(1.08);
+}
+
+/* ==============================
+   TEXTOS
+============================== */
+
+.card-diferencial h2 {
+    color: #e4cf9f;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+
+    margin-bottom: 18px;
+}
+
+.card-diferencial p {
+    color: #c6d0c9;
+
+    font-size: 12px;
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 900px) {
+
+    .container-diferenciais {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .diferenciais {
+        padding: 80px 20px;
+    }
+
+    .diferenciais h4 {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .descricao-diferenciais {
+        font-size: 13px;
+        margin-bottom: 40px;
+    }
+
+    .container-diferenciais {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card-diferencial {
+        padding: 35px 25px;
+    }
+
+}
+
+
+/* ==============================
+   RODAPÉ
+============================== */
+
+.rodape {
+    background: linear-gradient(
+        135deg,
+        #06291f,
+        #0b4938,
+        #06291f
+    );
+
+    padding: 75px 8% 25px;
+
+    color: #ffffff;
+
+    position: relative;
+}
+
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.container-rodape {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+    gap: 50px;
+}
+
+
+/* ==============================
+   COLUNAS
+============================== */
+
+.coluna-rodape {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.coluna-rodape h3 {
+    color: #d4b778;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   MARCA
+============================== */
+
+.marca h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 32px;
+    font-weight: 500;
+
+    letter-spacing: 5px;
+
+    color: #d4b778;
+
+    margin-bottom: 18px;
+}
+
+.marca p {
+    max-width: 250px;
+
+    color: #c6d0c9;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ==============================
+   LINKS
+============================== */
+
+.coluna-rodape ul {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.coluna-rodape ul li a {
+    text-decoration: none;
+
+    color: #c6d0c9;
+
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.coluna-rodape ul li a:hover {
+    color: #d4b778;
+
+    padding-left: 6px;
+}
+
+
+/* ==============================
+   REDES SOCIAIS
+============================== */
+
+.redes-sociais {
+    display: flex;
+    gap: 12px;
+}
+
+.redes-sociais a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(212, 183, 120, 0.5);
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    color: #d4b778;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.4s ease;
+}
+
+.redes-sociais a:hover {
+    background-color: #d4b778;
+
+    color: #06291f;
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 5px 15px rgba(212, 183, 120, 0.2);
+}
+
+
+/* ==============================
+   LINHA DIVISÓRIA
+============================== */
+
+.linha-rodape {
+    width: 100%;
+    height: 1px;
+
+    background: rgba(212, 183, 120, 0.3);
+
+    margin: 55px 0 25px;
+}
+
+
+/* ==============================
+   RODAPÉ FINAL
+============================== */
+
+.rodape-final {
+    max-width: 1250px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.rodape-final p {
+    color: #aebdb5;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 900px) {
+
+    .container-rodape {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 45px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .rodape {
+        padding: 60px 25px 25px;
+    }
+
+    .container-rodape {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .coluna-rodape {
+        align-items: center;
+        text-align: center;
+    }
+
+    .marca p {
+        max-width: 280px;
+    }
+
+    .rodape-final {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+}
